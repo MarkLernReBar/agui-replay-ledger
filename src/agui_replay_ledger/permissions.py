@@ -36,12 +36,14 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, field_validator
 
+PermissionMode = Literal["allow", "deny"]
+
 READ = "read"
 WRITE = "write"
 FILESYSTEM_OPERATIONS: tuple[str, str] = (READ, WRITE)
 
-ALLOW = "allow"
-DENY = "deny"
+ALLOW: PermissionMode = "allow"
+DENY: PermissionMode = "deny"
 
 READ_ONLY = "read_only"
 WORKSPACE_WRITE = "workspace_write"
@@ -184,7 +186,7 @@ class PermissionRule(BaseModel):
 
     operations: tuple[str, ...]
     paths: tuple[str, ...]
-    mode: Literal["allow", "deny"]
+    mode: PermissionMode
 
     @field_validator("operations")
     @classmethod
@@ -283,7 +285,7 @@ class PathDecision(BaseModel):
     path: str
     operation: str
     allowed: bool
-    mode: Literal["allow", "deny"]
+    mode: PermissionMode
     matched_rule_index: int | None
     default: bool = False
 
@@ -325,12 +327,12 @@ def validate_permission_config(config: PermissionConfig | None = None) -> Permis
 
 
 def _filesystem_rule(
-    *, operations: Iterable[str], paths: Iterable[str], mode: str
+    *, operations: Iterable[str], paths: Iterable[str], mode: PermissionMode
 ) -> PermissionRule:
     return PermissionRule(
         operations=tuple(operations),
         paths=tuple(paths),
-        mode=mode,  # type: ignore[arg-type]
+        mode=mode,
     )
 
 
@@ -525,6 +527,7 @@ __all__ = [
     "PathGlobError",
     "PermissionConfig",
     "PermissionConfigError",
+    "PermissionMode",
     "PermissionDeniedError",
     "PermissionRule",
     "PermissionValidation",

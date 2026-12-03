@@ -29,6 +29,18 @@ This package is the small, dependency-light layer that fixes all three:
 Standard library `hmac`, `hashlib`, `sqlite3`, `base64`, `json` plus `pydantic` for the typed
 shapes. Nothing else.
 
+## How it fits together
+
+A run is written once, then read back through a cursor the client cannot forge or aim.
+
+```mermaid
+flowchart LR
+    A["RunScope<br/>tenant · principal<br/>thread · run"] --> B["Append-Only Ledger<br/>monotonic seq · idempotent<br/>per-run hash chain"]
+    B --> C["Signed Scope-Bound<br/>Replay Cursor<br/>HMAC-SHA256 · constant-time compare"]
+    C --> D["Resumable Tail<br/>replay_from_cursor<br/>exact committed position"]
+    B --> E["Redacted Audit Receipt<br/>allowlisted fields<br/>hashes, never payloads"]
+```
+
 ## Install
 
 ```bash
