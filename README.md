@@ -32,7 +32,9 @@ shapes. Nothing else.
 ## Install
 
 ```bash
-pip install agui-replay-ledger        # or: pip install -e ".[dev]" from a checkout
+pip install "git+https://github.com/MarkLernReBar/agui-replay-ledger.git"
+# or, from a checkout:
+pip install -e ".[dev]"
 ```
 
 Python 3.11+.
@@ -57,9 +59,13 @@ ledger = SQLiteLedger("agent-runs.sqlite3")          # or InMemoryLedger()
 # 1. Write the stream. Sequence numbers are assigned by the ledger.
 ledger.append(scope=scope, event_type="RUN_STARTED", event_id="ev-1",
               payload={"type": "RUN_STARTED"})
-ledger.append(scope=scope, event_type="TEXT_MESSAGE_CONTENT", event_id="ev-2",
+ledger.append(scope=scope, event_type="TEXT_MESSAGE_START", event_id="ev-2",
+              payload={"type": "TEXT_MESSAGE_START", "messageId": "m1", "role": "assistant"})
+ledger.append(scope=scope, event_type="TEXT_MESSAGE_CONTENT", event_id="ev-3",
               payload={"type": "TEXT_MESSAGE_CONTENT", "messageId": "m1", "delta": "hi"})
-ledger.append(scope=scope, event_type="RUN_FINISHED", event_id="ev-3",
+ledger.append(scope=scope, event_type="TEXT_MESSAGE_END", event_id="ev-4",
+              payload={"type": "TEXT_MESSAGE_END", "messageId": "m1"})
+ledger.append(scope=scope, event_type="RUN_FINISHED", event_id="ev-5",
               payload={"type": "RUN_FINISHED"}, is_terminal=True,
               terminal_status="completed")
 
@@ -78,10 +84,10 @@ try:
                            thread_id=scope.thread_id, run_id=scope.run_id)
 except ReplayCursorError:
     # One message for tampered, expired, malformed and foreign scopes alike.
-    resume_from_scratch()
+    raise
 
 for row in ledger.replay_from_cursor(scope=scope, cursor=cursor):
-    send(row.event_type, row.payload)
+    print(row.sequence, row.event_type, row.payload)
 ```
 
 Then produce a receipt you can actually keep:
