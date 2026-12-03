@@ -29,6 +29,13 @@ This package is the small, dependency-light layer that fixes all three:
 Standard library `hmac`, `hashlib`, `sqlite3`, `base64`, `json` plus `pydantic` for the typed
 shapes. Nothing else.
 
+
+## Demo Video
+
+[![Watch agui-replay-ledger demo](assets/demo-poster.png)](assets/demo.mp4)
+
+*[Watch the 18-second demo video (MP4)](assets/demo.mp4)*
+
 ## How it fits together
 
 A run is written once, then read back through a cursor the client cannot forge or aim.
