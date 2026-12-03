@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agui-replay-ledger"
+version = "0.1.0"
+description = "HMAC-signed scope-bound replay cursors and an append-only event ledger that make streaming AG-UI agent runs replayable, tenant-isolated and auditable."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Mark Lerner" }]
+keywords = [
+    "ag-ui",
+    "agent",
+    "replay",
+    "cursor",
+    "event-ledger",
+    "append-only",
+    "multi-tenant",
+    "audit",
+    "hmac",
+    "sse",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Logging",
+]
+# Stdlib only for hmac/hashlib/sqlite3/base64/json; pydantic carries the
+# typed protocol surface. No Django, no ORM, no external database.
+dependencies = ["pydantic>=2.0"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/marklerner/agui-replay-ledger"
+Source = "https://github.com/marklerner/agui-replay-ledger"
+Issues = "https://github.com/marklerner/agui-replay-ledger/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agui_replay_ledger = ["py.typed"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
