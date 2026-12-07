@@ -45,9 +45,9 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/marklerner/agui-replay-ledger"
-Source = "https://github.com/marklerner/agui-replay-ledger"
-Issues = "https://github.com/marklerner/agui-replay-ledger/issues"
+Homepage = "https://github.com/MarkLernReBar/agui-replay-ledger"
+Source = "https://github.com/MarkLernReBar/agui-replay-ledger"
+Issues = "https://github.com/MarkLernReBar/agui-replay-ledger/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
